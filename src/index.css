@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest-900: #133528;
+  --color-forest-700: #1e4d3b;
+  --color-forest-500: #2f6b52;
+  --color-forest-300: #7fb59a;
+
+  --color-mint-50: #f0f8f3;
+  --color-mint-100: #e3f3ea;
+  --color-mint-200: #cdebdc;
+
+  --color-ivory-50: #fbfaf6;
+  --color-ivory-100: #f4f1ea;
+  --color-ivory-200: #e8e4da;
+
+  --color-charcoal-900: #1c211f;
+  --color-charcoal-700: #3a413d;
+  --color-charcoal-500: #5f6763;
+  --color-charcoal-300: #9aa19d;
+
+  --color-danger-50: #fdf2f2;
+  --color-danger-100: #fde4e4;
+  --color-danger-600: #d14343;
+  --color-danger-700: #b42318;
+
+  --color-amber-50: #fdf6e7;
+  --color-amber-100: #faebc8;
+  --color-amber-200: #f3d99b;
+  --color-amber-800: #7a4f00;
+
+  --font-sans: "Plus Jakarta Sans", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-wordmark: "Work Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(28 33 31 / 0.04), 0 4px 16px rgb(28 33 31 / 0.06);
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+.dark {
+  color-scheme: dark;
+
+  --color-forest-900: #a5dcc0;
+  --color-forest-700: #74c39b;
+  --color-forest-500: #86c9a7;
+  --color-forest-300: #4f9d78;
+
+  --color-mint-50: #16251e;
+  --color-mint-100: #1b3328;
+  --color-mint-200: #255040;
+
+  --color-ivory-50: #1a221f;
+  --color-ivory-100: #111815;
+  --color-ivory-200: #2a3430;
+
+  --color-charcoal-900: #edf1ee;
+  --color-charcoal-700: #cdd5d0;
+  --color-charcoal-500: #a0aaa4;
+  --color-charcoal-300: #6f7974;
+
+  --color-danger-50: #2b1616;
+  --color-danger-100: #3d1d1d;
+  --color-danger-600: #f28b82;
+  --color-danger-700: #ff9e94;
+
+  --color-amber-50: #2a2312;
+  --color-amber-100: #3a2f13;
+  --color-amber-200: #5b481b;
+  --color-amber-800: #f2cb6e;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.35);
+}
+
+.dark .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9) saturate(0.6);
+}
+
+[dir="rtl"] .tracking-wider,
+[dir="rtl"] .tracking-widest {
+  letter-spacing: 0;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100dvh;
+  }
+
+  body {
+    @apply bg-ivory-200 font-sans text-charcoal-900 antialiased;
+  }
+
+  #root {
+    @apply relative mx-auto max-w-md bg-ivory-100 shadow-card;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+}
+
+.leaflet-container {
+  direction: ltr;
+  font-family: inherit;
+  background: var(--color-ivory-200);
+}
+
+.map-under-header .leaflet-top {
+  margin-top: 64px;
+}
+
+.leaflet-control-attribution {
+  font-size: 10px;
+}
